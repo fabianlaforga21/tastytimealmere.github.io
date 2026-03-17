@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty Time Almere — 100% Halal | Döner · Kapsalon · Shoarma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0d0a;
+      --bg2: #181410;
+      --bg3: #211c15;
+      --amber: #e8922a;
+      --amber-light: #f5a93e;
+      --amber-dark: #b86e18;
+      --cream: #f2e8d5;
+      --cream-dim: rgba(242,232,213,0.65);
+      --cream-faint: rgba(242,232,213,0.12);
+      --green: #4a7c59;
+      --green-light: #5d9e70;
+      --white: #faf8f4;
+      --border: rgba(232,146,42,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 40px;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(15,13,10,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1;
+      text-decoration: none;
+    }
+    .nav-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 900;
+      color: var(--cream); letter-spacing: 0.02em;
+    }
+    .nav-logo-main span { color: var(--amber); }
+    .nav-logo-sub {
+      font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--amber); margin-top: 2px;
+    }
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.06em; color: var(--cream-dim);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-order {
+      background: var(--amber); color: var(--bg);
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 10px 22px; border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-order:hover { background: var(--amber-light); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--cream); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--bg); z-index: 190; flex-direction: column;
+      align-items: center; justify-content: center; gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--cream); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--amber); }
+    .mobile-menu .close-btn {
+      position: absolute; top: 20px; right: 24px;
+      font-size: 1.6rem; color: var(--cream); cursor: pointer;
+      background: rgba(242,232,213,0.1); border: 1px solid var(--border);
+      font-family: inherit; width: 44px; height: 44px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .mobile-menu .close-btn:hover { background: rgba(242,232,213,0.2); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center;
+      padding: 120px 40px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 70% 45%, rgba(232,146,42,0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(232,146,42,0.06) 0%, transparent 60%),
+        var(--bg);
+    }
+    .hero-img {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 52%;
+      overflow: hidden;
+    }
+    .hero-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center; opacity: 0.45;
+      filter: saturate(0.8) contrast(1.1);
+    }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, var(--bg) 10%, rgba(15,13,10,0.3) 60%, transparent 100%),
+                  linear-gradient(0deg, var(--bg) 0%, transparent 35%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; max-width: 600px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,146,42,0.12); border: 1px solid rgba(232,146,42,0.3);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-tag::before { content: '★'; font-size: 0.65rem; }
+    .hero-tag .rating { color: var(--cream); font-weight: 700; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 900; line-height: 1.0;
+      color: var(--cream); margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1 em { color: var(--amber); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem; line-height: 1.7;
+      color: var(--cream-dim); max-width: 440px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .pill {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; font-weight: 500;
+      padding: 7px 14px; border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--cream-dim);
+      background: var(--cream-faint);
+    }
+    .pill.halal { border-color: rgba(74,124,89,0.4); color: #7ec492; background: rgba(74,124,89,0.08); }
+    .hero-btns {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .btn-main {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--amber); color: var(--bg);
+      font-weight: 700; font-size: 0.95rem;
+      letter-spacing: 0.04em; padding: 16px 32px;
+      border-radius: 100px; text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(232,146,42,0.25);
+    }
+    .btn-main:hover { background: var(--amber-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,146,42,0.35); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--cream);
+      font-weight: 500; font-size: 0.95rem;
+      padding: 15px 28px; border-radius: 100px;
+      border: 1.5px solid rgba(242,232,213,0.2);
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--cream); transform: translateY(-2px); }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center; padding: 0 20px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--amber); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-lbl {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    /* ── SECTIONS ── */
+    .section { padding: 90px 40px; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--amber); }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--cream); margin-bottom: 16px;
+    }
+    h2 em { color: var(--amber); font-style: italic; }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--bg2); }
+    .menu-intro {
+      max-width: 520px; font-size: 1rem; line-height: 1.75;
+      color: var(--cream-dim); margin-bottom: 56px;
+    }
+    .menu-cats {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .cat-btn {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 8px 18px; border-radius: 100px; cursor: pointer;
+      border: 1px solid var(--border);
+      color: var(--cream-dim); background: transparent;
+      transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--amber); color: var(--bg);
+      border-color: var(--amber);
+    }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); }
+    .menu-item {
+      background: var(--bg2); padding: 28px 24px;
+      display: flex; flex-direction: column;
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .menu-item:hover { background: var(--bg3); }
+    .menu-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .menu-item-name {
+      font-size: 0.97rem; font-weight: 600;
+      color: var(--cream); line-height: 1.3;
+    }
+    .menu-item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--amber); white-space: nowrap; flex-shrink: 0;
+    }
+    .menu-item-desc {
+      font-size: 0.82rem; line-height: 1.6;
+      color: var(--cream-dim);
+    }
+    .menu-item-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #7ec492; margin-top: 12px;
+      align-self: flex-start;
+    }
+    .menu-item-tag::before { content: '●'; font-size: 0.5rem; }
+    .menu-order-cta {
+      text-align: center; margin-top: 48px;
+      padding: 40px; background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .menu-order-cta p {
+      font-size: 1rem; color: var(--cream-dim);
+      margin-bottom: 20px; line-height: 1.6;
+    }
+
+    /* ── HALAL STRIP ── */
+    .halal-strip {
+      background: var(--green);
+      padding: 32px 40px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .halal-strip-icon { font-size: 2rem; }
+    .halal-strip-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: #fff; margin-bottom: 4px;
+    }
+    .halal-strip-text p { font-size: 0.88rem; color: rgba(255,255,255,0.75); }
+
+    /* ── HOURS ── */
+    .hours-section { background: var(--bg); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 50px; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid var(--border); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: 14px 0; font-size: 0.93rem; }
+    .hours-table td:first-child { color: var(--cream-dim); font-weight: 500; }
+    .hours-table td:last-child { text-align: right; color: var(--cream); font-weight: 600; }
+    .hours-table tr.today td { color: var(--amber); }
+    .hours-table tr.today td:first-child { color: var(--amber); }
+    .hours-today-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(232,146,42,0.12); border: 1px solid rgba(232,146,42,0.3);
+      border-radius: 100px; padding: 4px 12px;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--amber);
+      margin-left: 10px; vertical-align: middle;
+    }
+    .hours-today-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    .location-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 4px; padding: 36px;
+    }
+    .location-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--cream); margin-bottom: 20px;
+    }
+    .location-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 18px; font-size: 0.93rem;
+    }
+    .location-row-icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+    .location-row a { color: var(--amber); text-decoration: none; }
+    .location-row a:hover { text-decoration: underline; }
+    .location-row p { color: var(--cream-dim); line-height: 1.6; }
+    .maps-btn {
+      display: block; width: 100%; text-align: center;
+      background: var(--cream-faint); border: 1px solid var(--border);
+      color: var(--cream); font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.06em; padding: 14px;
+      border-radius: 4px; text-decoration: none; margin-top: 24px;
+      transition: background 0.2s;
+    }
+    .maps-btn:hover { background: rgba(242,232,213,0.18); }
+
+    /* ── REVIEWS ── */
+    .reviews-section { background: var(--bg2); }
+    .reviews-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 20px;
+    }
+    .reviews-rating {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .rating-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 900; color: var(--amber); line-height: 1;
+    }
+    .rating-info p { color: var(--cream-dim); font-size: 0.85rem; }
+    .stars-row { color: var(--amber); font-size: 1.1rem; letter-spacing: 2px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); }
+    .review-card { background: var(--bg2); padding: 32px 28px; }
+    .review-stars { color: var(--amber); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .review-text {
+      font-size: 0.93rem; line-height: 1.75;
+      color: var(--cream-dim); margin-bottom: 20px;
+      font-style: italic;
+    }
+    .review-author { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(242,232,213,0.35); }
+    .review-author span { color: var(--amber); }
+
+    /* ── ORDER CTA ── */
+    .order-cta {
+      background: var(--bg3);
+      padding: 100px 40px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .order-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(232,146,42,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .order-cta h2 { margin-bottom: 16px; }
+    .order-cta p { font-size: 1rem; color: var(--cream-dim); margin-bottom: 36px; }
+    .order-options {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+    .order-opt {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; padding: 28px 40px; border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--cream-faint);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .order-opt:hover { background: rgba(232,146,42,0.12); transform: translateY(-3px); border-color: rgba(232,146,42,0.4); }
+    .order-opt-icon { font-size: 1.8rem; }
+    .order-opt-label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-dim);
+    }
+    .order-opt-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--cream);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg); padding: 52px 40px 32px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: flex; justify-content: space-between;
+      gap: 48px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--cream); margin-bottom: 8px;
+    }
+    .footer-brand-name span { color: var(--amber); }
+    .footer-tagline { font-size: 0.85rem; color: var(--cream-dim); max-width: 200px; line-height: 1.6; }
+    .footer-col h4 {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(242,232,213,0.3); margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 0.88rem; color: var(--cream-dim); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--amber); }
+    .footer-col p { font-size: 0.88rem; color: var(--cream-dim); line-height: 1.7; }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(242,232,213,0.2); }
+    .social-icons { display: flex; gap: 12px; }
+    .social-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream-dim); text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      font-size: 0.85rem;
+    }
+    .social-icon:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .nav-order.desktop-only { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 100px 20px 60px; }
+      .hero-img { display: none; }
+      h1 { font-size: clamp(2.6rem, 10vw, 4rem); }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); padding: 20px; }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+      .stat-item:nth-child(4) { border-top: 1px solid var(--border); }
+      .stat-item { padding: 16px; }
+      .section { padding: 60px 20px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .hours-grid { grid-template-columns: 1fr; gap: 40px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-header { flex-direction: column; }
+      footer { padding: 40px 20px 24px; }
+      .footer-top { flex-direction: column; gap: 32px; }
+      .order-cta { padding: 60px 20px; }
+      .halal-strip { padding: 24px 20px; }
+    }
+
+    /* Sticky order button on mobile */
+    .sticky-order {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .sticky-order a {
+      display: block; text-align: center;
+      background: var(--amber); color: var(--bg);
+      font-weight: 700; font-size: 1rem;
+      padding: 14px; border-radius: 100px;
+      text-decoration: none;
+    }
+    @media (max-width: 900px) {
+      .sticky-order { display: block; }
+      body { padding-bottom: 74px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div id="menuOverlay" onclick="closeMobileMenu()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:189;"></div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" onclick="closeMobileMenu()">✕</button>
+    <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+    <a href="#openingstijden" onclick="closeMobileMenu()">Openingstijden</a>
+    <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    <a href="https://www.tastytimealmere.nl/#menu" target="_blank" style="color:var(--amber);" onclick="closeMobileMenu()">Bestel nu →</a>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="#">
+      <span class="nav-logo-main">Tasty <span>Time</span></span>
+      <span class="nav-logo-sub">Almere · 100% Halal</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#openingstijden">Openingstijden</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://www.tastytimealmere.nl/#menu" target="_blank" class="nav-order desktop-only">Bestel nu</a>
+      <div class="hamburger" onclick="openMobileMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=900&auto=format&fit=crop&q=80" alt="Tasty Time gerechten" />
+      <div class="hero-img-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag"><span class="rating">4.8 ★</span> Almere's favoriete halal eetgelegenheid</div>
+      <h1>Smaken die je <em>bij blijven</em></h1>
+      <p class="hero-sub">
+        Döner, kapsalon, shoarma en meer — allemaal vers bereid.
+        Elke dag geopend, bezorgen of afhalen op Geinplein 3 in Almere.
+      </p>
+      <div class="hero-pills">
+        <div class="pill halal">✓ 100% Halal</div>
+        <div class="pill">🚗 Bezorgen</div>
+        <div class="pill">🛍️ Afhalen</div>
+        <div class="pill">⏰ Elke dag open</div>
+      </div>
+      <div class="hero-btns">
+        <a href="https://www.tastytimealmere.nl/#menu" target="_blank" class="btn-main">
+          Nu bestellen →
+        </a>
+        <a href="#menu" class="btn-ghost">Bekijk menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-num">4.8★</div>
+      <div class="stat-lbl">Google rating</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Halal vlees</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7 dagen</div>
+      <div class="stat-lbl">Per week open</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">€0</div>
+      <div class="stat-lbl">Bezorgkosten v.a.</div>
+    </div>
+  </div>
+
+  <!-- HALAL STRIP -->
+  <div class="halal-strip">
+    <div class="halal-strip-icon">🟢</div>
+    <div class="halal-strip-text">
+      <h3>100% Gecertificeerd Halal</h3>
+      <p>Al ons vlees is gecertificeerd halal — zonder uitzonderingen, altijd en overal.</p>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu-section section" id="menu">
+    <div class="section-label reveal">Ons aanbod</div>
+    <h2 class="reveal">Van <em>kapsalon</em> tot baklava</h2>
+    <p class="menu-intro reveal">
+      Of je nu houdt van een klassieke döner, een gevulde kapsalon, Turkse pizza of gewoon een portie verse friet — bij Tasty Time zit je altijd goed. Alles vers bereid, elke dag.
+    </p>
+
+    <div class="menu-cats reveal">
+      <button class="cat-btn active" onclick="filterMenu('all', this)">Alles</button>
+      <button class="cat-btn" onclick="filterMenu('kapsalon', this)">Kapsalon</button>
+      <button class="cat-btn" onclick="filterMenu('döner', this)">Döner & Shoarma</button>
+      <button class="cat-btn" onclick="filterMenu('wraps', this)">Broodjes & Wraps</button>
+      <button class="cat-btn" onclick="filterMenu('turkse-pizza', this)">Turkse Pizza</button>
+      <button class="cat-btn" onclick="filterMenu('snacks', this)">Snacks & Friet</button>
+      <button class="cat-btn" onclick="filterMenu('desserts', this)">Desserts</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- Kapsalon -->
+      <div class="menu-item" data-cat="kapsalon">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Kapsalon Kalf (Klein)</div>
+          <div class="menu-item-price">€8,75</div>
+        </div>
+        <div class="menu-item-desc">Döner kalfsvlees met patat of rijst, gesmolten kaas, sla en saus naar keuze.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="kapsalon">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Kapsalon Kalf (Medium)</div>
+          <div class="menu-item-price">€11,00</div>
+        </div>
+        <div class="menu-item-desc">Royale portie kalfsdöner met patat of rijst, kaas, salade en saus.</div>
+        <span class="menu-item-tag">Bestseller</span>
+      </div>
+      <div class="menu-item" data-cat="kapsalon">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Kapsalon Kip (Groot)</div>
+          <div class="menu-item-price">€13,00</div>
+        </div>
+        <div class="menu-item-desc">Grote kipsalon voor de echte honger. Met patat of rijst, kaas en alle toppings.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="kapsalon">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Kapsalon Shoarma (Medium)</div>
+          <div class="menu-item-price">€13,50</div>
+        </div>
+        <div class="menu-item-desc">Sappig shoarma vlees op een bed van friet of rijst met gesmolten kaas.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="kapsalon">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Kapsalon Falafel (Medium)</div>
+          <div class="menu-item-price">€11,00</div>
+        </div>
+        <div class="menu-item-desc">Vegetarische kapsalon met knapperige falafel, patat en verse salade.</div>
+        <span class="menu-item-tag">Vegetarisch</span>
+      </div>
+      <div class="menu-item" data-cat="kapsalon">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Kapsalon Mix Vlees</div>
+          <div class="menu-item-price">v.a. €8,75</div>
+        </div>
+        <div class="menu-item-desc">Combinatie van kalf en kip döner. Klein, medium of groot — jij kiest.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+
+      <!-- Döner -->
+      <div class="menu-item" data-cat="döner">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Döner Kalf (Box)</div>
+          <div class="menu-item-price">€8,75</div>
+        </div>
+        <div class="menu-item-desc">Döner kalfsvlees in een handige box met patat of rijst en saus naar keuze.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="döner">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Shoarma (Box)</div>
+          <div class="menu-item-price">€9,75</div>
+        </div>
+        <div class="menu-item-desc">Heerlijk gekruid shoarmavlees in een box met friet of rijst.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="döner">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Döner Schotel</div>
+          <div class="menu-item-price">€14,95</div>
+        </div>
+        <div class="menu-item-desc">Complete schotel met döner, patat of rijst, salade, brood en saus.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="döner">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Shoarma Schotel</div>
+          <div class="menu-item-price">€16,95</div>
+        </div>
+        <div class="menu-item-desc">Royale schotel met vers shoarma vlees, bijgerechten en saus naar keuze.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="döner">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Portie Döner Mix</div>
+          <div class="menu-item-price">€10,95</div>
+        </div>
+        <div class="menu-item-desc">Mix van kalf en kip döner als portie, met patat of rijst.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+
+      <!-- Wraps & Broodjes -->
+      <div class="menu-item" data-cat="wraps">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Broodje Döner Kalf</div>
+          <div class="menu-item-price">€8,00</div>
+        </div>
+        <div class="menu-item-desc">Vers broodje met kalfsdöner, sla, groenten en saus naar keuze.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="wraps">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Dürüm Döner Kalf</div>
+          <div class="menu-item-price">€8,00</div>
+        </div>
+        <div class="menu-item-desc">Lekker gevulde dürüm wrap met kalfsdöner en verse groenten.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="wraps">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Dürüm Patat Kaas Kip</div>
+          <div class="menu-item-price">€9,50</div>
+        </div>
+        <div class="menu-item-desc">Wrap gevuld met kipdöner, friet, gesmolten kaas en saus. Comfortfood op z'n best.</div>
+        <span class="menu-item-tag">Bestseller</span>
+      </div>
+      <div class="menu-item" data-cat="wraps">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Broodje Shoarma</div>
+          <div class="menu-item-price">€9,50</div>
+        </div>
+        <div class="menu-item-desc">Vers broodje met sappig shoarma, groenten en huissaus.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="wraps">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Wrap Kaas Strips</div>
+          <div class="menu-item-price">€8,00</div>
+        </div>
+        <div class="menu-item-desc">Knapperige kipstrips in een wrap met gesmolten kaas en saus.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+
+      <!-- Turkse Pizza -->
+      <div class="menu-item" data-cat="turkse-pizza">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Turkse Pizza Kalf</div>
+          <div class="menu-item-price">€9,00</div>
+        </div>
+        <div class="menu-item-desc">Knapperige Turkse pizza belegd met kalfsdöner en groenten naar keuze.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="turkse-pizza">
+        <div class="menu-item-top">
+          <div class="menu-item-name">TP Kalf, Kaas & Patat</div>
+          <div class="menu-item-price">€10,95</div>
+        </div>
+        <div class="menu-item-desc">De ultieme combo — Turkse pizza met kalf, gesmolten kaas en friet.</div>
+        <span class="menu-item-tag">Favoriet</span>
+      </div>
+      <div class="menu-item" data-cat="turkse-pizza">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Turkse Pizza Fetakaas</div>
+          <div class="menu-item-price">€6,50</div>
+        </div>
+        <div class="menu-item-desc">Vegetarische Turkse pizza met romige fetakaas en verse toppings.</div>
+        <span class="menu-item-tag">Vegetarisch</span>
+      </div>
+
+      <!-- Snacks -->
+      <div class="menu-item" data-cat="snacks">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Patat Speciaal</div>
+          <div class="menu-item-price">€4,25</div>
+        </div>
+        <div class="menu-item-desc">Verse friet met mayo, curry en uitjes. De klassieke Hollandse combo.</div>
+        <span class="menu-item-tag">Favoriet</span>
+      </div>
+      <div class="menu-item" data-cat="snacks">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Patat Oorlog</div>
+          <div class="menu-item-price">€4,50</div>
+        </div>
+        <div class="menu-item-desc">Friet met satesaus, mayo en uitjes naar keuze.</div>
+        <span class="menu-item-tag">Bestseller</span>
+      </div>
+      <div class="menu-item" data-cat="snacks">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Onion Rings (7st)</div>
+          <div class="menu-item-price">€3,50</div>
+        </div>
+        <div class="menu-item-desc">Knapperige uienringen, perfect als snack of bijgerecht.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="snacks">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Chicken Strips (3st)</div>
+          <div class="menu-item-price">€5,25</div>
+        </div>
+        <div class="menu-item-desc">Sappige kipstrips, knapperig gebakken. Halal.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+      <div class="menu-item" data-cat="snacks">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Nuggets (6st)</div>
+          <div class="menu-item-price">€5,50</div>
+        </div>
+        <div class="menu-item-desc">Knapperige kip nuggets, geliefd bij jong en oud.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+
+      <!-- Desserts -->
+      <div class="menu-item" data-cat="desserts">
+        <div class="menu-item-top">
+          <div class="menu-item-name">Baklava (4 stuks)</div>
+          <div class="menu-item-price">€5,95</div>
+        </div>
+        <div class="menu-item-desc">Authentieke Turkse baklava met honing en noten. De perfecte afsluiter.</div>
+        <span class="menu-item-tag">Halal</span>
+      </div>
+    </div>
+
+    <div class="menu-order-cta reveal">
+      <p>Meer dan 50 gerechten beschikbaar — bekijk het volledige menu en bestel direct online.</p>
+      <a href="https://www.tastytimealmere.nl/#menu" target="_blank" class="btn-main" style="display:inline-flex;">
+        Bekijk volledig menu & bestel →
+      </a>
+    </div>
+  </section>
+
+  <!-- HOURS + LOCATION -->
+  <section class="hours-section section" id="openingstijden">
+    <div class="section-label reveal">Wanneer & Waar</div>
+    <h2 class="reveal">Openingstijden & <em>Locatie</em></h2>
+
+    <div class="hours-grid">
+      <div class="reveal">
+        <table class="hours-table">
+          <tr id="row-1"><td>Maandag</td><td>15:00 – 21:00</td></tr>
+          <tr id="row-2"><td>Dinsdag</td><td>15:00 – 21:00</td></tr>
+          <tr id="row-3"><td>Woensdag</td><td>15:00 – 21:00</td></tr>
+          <tr id="row-4"><td>Donderdag</td><td>15:00 – 21:00</td></tr>
+          <tr id="row-5"><td>Vrijdag</td><td>15:00 – 22:30</td></tr>
+          <tr id="row-6"><td>Zaterdag</td><td>15:00 – 22:30</td></tr>
+          <tr id="row-0"><td>Zondag</td><td>15:00 – 21:00</td></tr>
+        </table>
+        <p style="margin-top:20px;font-size:0.8rem;color:var(--cream-dim);">
+          * Tijden kunnen afwijken. Bel voor actuele informatie.
+        </p>
+      </div>
+
+      <div class="location-card reveal" id="contact">
+        <h3>Vind ons</h3>
+        <div class="location-row">
+          <span class="location-row-icon">📍</span>
+          <p>Geinplein 3<br />1316 HA Almere<br /><a href="https://maps.google.com/?q=Geinplein+3,+Almere" target="_blank">Gratis parkeren aanwezig</a></p>
+        </div>
+        <div class="location-row">
+          <span class="location-row-icon">📞</span>
+          <p><a href="tel:+31621335890">+31 6 21335890</a></p>
+        </div>
+        <div class="location-row">
+          <span class="location-row-icon">✉️</span>
+          <p><a href="/cdn-cgi/l/email-protection#90e4f1e3e4e9fcffe5fef7f5bef3fffee4f1f3e4d0f7fdf1f9fcbef3fffd"><span class="__cf_email__" data-cfemail="b8ccd9cbccc1d4d7cdd6dfdd96dbd7d6ccd9dbccf8dfd5d9d1d496dbd7d5">[email&#160;protected]</span></a></p>
+        </div>
+        <div class="location-row">
+          <span class="location-row-icon">🚗</span>
+          <p>Bezorging & afhalen beschikbaar<br />Minimum bestelling: €9,99 (bezorgen) / €5,00 (afhalen)</p>
+        </div>
+        <a href="https://maps.google.com/?q=Geinplein+3,+Almere" target="_blank" class="maps-btn">
+          📍 Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section section" id="reviews">
+    <div class="reviews-header reveal">
+      <div>
+        <div class="section-label">Wat klanten zeggen</div>
+        <h2>Almere heeft <em>gesproken</em></h2>
+      </div>
+      <div class="reviews-rating">
+        <div class="rating-big">4.8</div>
+        <div class="rating-info">
+          <div class="stars-row">★★★★★</div>
+          <p>Gebaseerd op 100+ reviews</p>
+          <p style="color:var(--amber);font-size:0.8rem;font-weight:600;">Google & Restaurant Guru</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Heel lekker eten! Grote porties voor een kleine prijs. Hele aardige mensen, vrolijk en vriendelijk! Ons gezin geniet altijd van een bezoek en we willen er altijd weer heen!"</p>
+        <div class="review-author">— Vaste klant <span>/ Google Review</span></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.1s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Altijd goed, altijd lekker, altijd klaargemaakt met een glimlach! De kapsalon is absoluut mijn favoriet — royale portie en verse ingrediënten."</p>
+        <div class="review-author">— Reguliere gast <span>/ Google Review</span></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.2s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"De beste döner van Almere. Vriendelijk personeel, snelle service en het eten is elke keer perfect. Kom hier al jaren en blijf terugkomen."</p>
+        <div class="review-author">— Trouwe klant <span>/ Restaurant Guru</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER CTA -->
+  <section class="order-cta">
+    <div class="section-label reveal" style="justify-content:center;">Direct bestellen</div>
+    <h2 class="reveal">Honger? <em>Bestel nu</em></h2>
+    <p class="reveal">Bezorgen of afhalen — jij kiest. Snel, makkelijk en veilig betalen met iDEAL.</p>
+
+    <div class="order-options reveal">
+      <a href="https://www.tastytimealmere.nl/#menu" target="_blank" class="order-opt">
+        <div class="order-opt-icon">🛵</div>
+        <div class="order-opt-label">Thuis ontvangen</div>
+        <div class="order-opt-title">Bezorgen</div>
+      </a>
+      <a href="https://www.tastytimealmere.nl/#menu" target="_blank" class="order-opt">
+        <div class="order-opt-icon">🛍️</div>
+        <div class="order-opt-label">Kom ophalen</div>
+        <div class="order-opt-title">Afhalen</div>
+      </a>
+      <a href="https://www.thuisbezorgd.nl/en/menu/tasty-time" target="_blank" class="order-opt">
+        <div class="order-opt-icon">📱</div>
+        <div class="order-opt-label">Via app</div>
+        <div class="order-opt-title">Thuisbezorgd</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Tasty <span>Time</span></div>
+        <p class="footer-tagline">100% Halal eten in Almere. Vers bereid, elke dag.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigatie</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#openingstijden">Openingstijden</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bestellen</h4>
+        <ul>
+          <li><a href="https://www.tastytimealmere.nl/#menu" target="_blank">Online bestellen</a></li>
+          <li><a href="https://www.thuisbezorgd.nl/en/menu/tasty-time" target="_blank">Thuisbezorgd</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Geinplein 3, 1316 HA Almere<br /><a href="tel:+31621335890" style="color:var(--amber);">+31 6 21335890</a><br /><a href="/cdn-cgi/l/email-protection#2a5e4b595e5346455f444d4f044945445e4b495e6a4d474b434604494547" style="color:var(--amber);"><span class="__cf_email__" data-cfemail="582c392b2c2134372d363f3d763b37362c393b2c183f35393134763b3735">[email&#160;protected]</span></a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Tasty Time Almere — Alle rechten voorbehouden</div>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/tastytime_almere/" target="_blank" class="social-icon" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY ORDER (mobile) -->
+  <div class="sticky-order">
+    <a href="https://www.tastytimealmere.nl/#menu" target="_blank">🍽️ Nu bestellen</a>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    function openMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('open');
+      document.getElementById('menuOverlay').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('menuOverlay').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+      reveals.forEach(el => revealObs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('visible'));
+    }
+
+    // Highlight today
+    const day = new Date().getDay();
+    const row = document.getElementById('row-' + day);
+    if (row) {
+      row.classList.add('today');
+      const badge = document.createElement('span');
+      badge.className = 'hours-today-badge';
+      badge.textContent = 'Vandaag';
+      row.querySelector('td').appendChild(badge);
+    }
+
+    // Menu filter
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+  </script>
